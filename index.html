@@ -63,8 +63,9 @@ body{ background:var(--concrete) url("mt-concrete.webp") repeat; background-size
 .wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--gut); }
 .label{ font-family:var(--mono); font-weight:500; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
 .label .dot{ display:inline-block; width:7px; height:7px; margin-right:10px; background:var(--neon); vertical-align:1px; }
-h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1.6rem,3.6vw,2.8rem); line-height:1.3; letter-spacing:-.02em; color:var(--ink); }
 .big-en{ font-family:var(--display); font-weight:400; line-height:.86; letter-spacing:.005em; text-transform:uppercase; color:var(--ink); }
+.title{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(3.4rem,11vw,9rem); line-height:.86; letter-spacing:.005em; text-transform:uppercase; color:var(--ink); }
+.desc{ margin-top:18px; max-width:30em; font-family:var(--ko); font-size:clamp(1rem,1.5vw,1.15rem); font-weight:400; line-height:1.75; color:var(--body); }
 .cap{ margin-top:8px; font-family:var(--mono); font-weight:500; font-size:.7rem; letter-spacing:.08em; color:var(--soft); }
 .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 24px; border:2px solid var(--ink); border-radius:var(--r); font-size:.95rem; font-weight:700; color:var(--ink); background:transparent; transition:background .2s, color .2s; }
 .btn.solid{ background:var(--ink); color:var(--mist); }
@@ -119,7 +120,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 .about :focus-visible{ outline-color:var(--mist); }
 .about .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:end; }
 .about .label{ color:var(--mist); }
-.about .state{ margin-top:22px; font-size:clamp(1.6rem,3.6vw,2.8rem); font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--mist); }
+.about .title, .about .desc{ color:var(--mist); }
 .about figure img{ aspect-ratio:4/5; }
 .about .cap{ color:#C6D3C9; }
 .points{ display:grid; grid-template-columns:minmax(0,1fr); margin-top:clamp(32px,4vw,52px); border-top:2px solid var(--mist); }
@@ -139,7 +140,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 .menu{ padding:clamp(72px,9vw,130px) 0; background:var(--concrete2); }
 .mgrid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(36px,4vw,40px); margin-top:clamp(32px,4vw,52px); }
 .mcard{ border-top:2px solid var(--ink); padding-top:16px; }
-.mcard img{ aspect-ratio:4/5; }
+.mcard img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 50%; border-radius:var(--r); } /* 칸 비율에 맞춰 양옆만 잘라 넣기(늘리지 않음) */
 .mcard .n{ margin-top:14px; font-family:var(--mono); font-weight:500; font-size:.78rem; color:var(--soft); }
 .mcard .en{ display:block; margin-top:8px; font-family:var(--display); font-weight:400; font-size:clamp(2.2rem,5vw,3.4rem); line-height:.95; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
 .mcard h3{ margin-top:10px; font-size:1.2rem; font-weight:800; color:var(--ink); }
@@ -152,8 +153,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 .booth{ padding:clamp(80px,10vw,140px) 0; background:var(--ink); color:var(--mist); --focus:var(--mist); }
 .booth :focus-visible{ outline-color:var(--mist); }
 .booth .label{ color:var(--mist); }
-.booth h2.h{ color:var(--mist); }
-.booth .big-en{ color:var(--mist); font-size:clamp(3.4rem,11vw,9rem); }
+.booth .title{ color:var(--mist); }
 .booth .cap{ color:#BDBBB5; }
 .bgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); margin-top:clamp(28px,4vw,48px); }
 .bgrid img{ aspect-ratio:2/3; }
@@ -165,7 +165,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 /* 펼침면 B — 멤버스(초록) */
 .members{ padding:clamp(80px,10vw,140px) 0; background:var(--green); color:var(--mist); --focus:var(--mist); }
 .members .label{ color:var(--mist); }
-.members h2.h{ color:var(--mist); }
+.members .title{ color:var(--mist); }
 .members .cap{ color:#C6D3C9; }
 .mem{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); margin-top:clamp(28px,4vw,48px); }
 .mem img{ aspect-ratio:4/5; }
@@ -332,7 +332,8 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
       <div class="grid">
         <div>
           <p class="label reveal" lang="en">01 — About</p>
-          <h2 class="state reveal" id="about-h">마린탠 태닝샵은 피부 컨디션을 고려한 관리를 중심으로 운영되는 <span class="nw">프리미엄 공간입니다</span></h2>
+          <h2 class="title reveal" id="about-h" lang="en">Premium</h2>
+          <p class="desc reveal">마린탠 태닝샵은 피부 컨디션을 고려한 관리를 중심으로 운영되는 <span class="nw">프리미엄 공간입니다</span></p>
           <ul class="points reveal">
             <li><span lang="en">A.</span><span>1대1 맞춤 태닝 컨설팅</span></li>
             <li><span lang="en">B.</span><span>피부 타입별 태닝 강도 조절</span></li>
@@ -363,7 +364,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
   <section class="menu" id="menu" aria-labelledby="menu-h">
     <div class="wrap">
       <p class="label reveal" lang="en"><span class="dot" aria-hidden="true"></span>02 — Menu</p>
-      <h2 class="h reveal" id="menu-h">메뉴</h2>
+      <h2 class="title reveal" id="menu-h" lang="en">Menu</h2>
       <div class="mgrid">
         <article class="mcard reveal"><img src="mt-c2.webp" alt="초록 벽 앞 구릿빛 등 근육" width="1440" height="1440" loading="lazy" decoding="async" /><p class="n" lang="en">No. 01</p><span class="en" lang="en">Brown Tanning</span><h3>브라운태닝</h3><p class="price">가격 · 변동</p></article>
         <article class="mcard reveal"><img src="mt-s2.webp" alt="질감 있는 흰 벽에 드리운 야자수 잎 그림자" width="900" height="1125" loading="lazy" decoding="async" /><p class="n" lang="en">No. 02</p><span class="en" lang="en">White Tanning</span><h3>화이트태닝</h3><p class="price">가격 · 변동</p></article>
@@ -378,7 +379,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
   <section class="booth" id="booth" aria-labelledby="booth-h">
     <div class="wrap">
       <p class="label reveal" lang="en">03 — Booth</p>
-      <h2 class="h reveal" id="booth-h"><span class="big-en" lang="en">The Booths</span></h2>
+      <h2 class="title reveal" id="booth-h" lang="en">The Booths</h2>
       <div class="bgrid">
         <figure class="reveal"><img src="mt-booth1.webp" alt="핑크 조명이 켜진 열린 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 04</figcaption></figure>
         <figure class="reveal"><img src="mt-booth2.webp" alt="블루 조명 아래 검은 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 05</figcaption></figure>
@@ -396,8 +397,8 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 
   <section class="members" aria-labelledby="mem-h">
     <div class="wrap">
-      <p class="label reveal" lang="en">Members</p>
-      <h2 class="h reveal" id="mem-h">마린탠 회원님들</h2>
+      <p class="label reveal" lang="en">Our Members</p>
+      <h2 class="title reveal" id="mem-h" lang="en">Members</h2>
       <div class="mem">
         <figure class="reveal"><img src="mt-c4.webp" alt="핑크 조명 부스 앞에서 팔을 들어 올린 사람의 뒷모습" width="1080" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 07</figcaption></figure>
         <figure class="reveal"><img src="mt-c3.webp" alt="초록 벽 앞에 선 사람의 등과 어깨" width="1080" height="1350" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 08</figcaption></figure>
@@ -422,7 +423,8 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
   <section class="ask" id="ask" aria-labelledby="ask-h">
     <div class="wrap">
       <p class="label reveal" lang="en"><span class="dot" aria-hidden="true"></span>05 — Ask</p>
-      <h2 class="h reveal" id="ask-h">카카오톡 플친맺고 <span class="nw">편하게 상담하기!</span></h2>
+      <h2 class="title reveal" id="ask-h" lang="en">Ask</h2>
+      <p class="desc reveal">카카오톡 플친맺고 <span class="nw">편하게 상담하기!</span></p>
       <ul class="qlist reveal">
         <li><span lang="en">Q</span><span>태닝 후 샤워는 언제 <span class="nw">할 수 있나요?</span></span></li>
         <li><span lang="en">Q</span><span>타투 후 태닝할 수 있나요?</span></li>
@@ -438,7 +440,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
   <section class="visit" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
       <p class="label reveal" lang="en">06 — Visit</p>
-      <h2 class="h reveal" id="visit-h">오시는길</h2>
+      <h2 class="title reveal" id="visit-h" lang="en">Visit</h2>
       <div class="grid">
         <div class="reveal">
           <dl class="info">

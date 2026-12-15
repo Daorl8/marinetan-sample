@@ -88,7 +88,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 .cover :focus-visible{ outline-color:var(--mist); }
 .cover > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
 .cover::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.1) 28%,rgba(0,0,0,.14) 46%,rgba(0,0,0,.76) 100%); }
-.cover .top, .cover .bottom{ position:relative; z-index:1; }
+.cover .top, .cover .bottom{ position:relative; z-index:1; width:100%; } /* flex 세로 부모 안에서 폭 유지(화면 검토 #1) */
 .cover .top{ padding-top:clamp(16px,2.4vw,28px); }
 .issue{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; padding-bottom:12px; border-bottom:2px solid var(--mist); }
 .issue .label{ color:var(--mist); }
@@ -101,7 +101,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 .lines li .en{ display:block; font-family:var(--display); font-weight:400; font-size:clamp(1.4rem,2.6vw,2.1rem); line-height:1.05; text-transform:uppercase; color:var(--mist); }
 .lines li .ko{ display:block; margin-top:4px; font-size:.95rem; color:var(--mist); }
 .cover .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
-.cover .btn{ border-color:var(--mist); color:var(--mist); }
+.cover .btn{ border-color:var(--mist); color:var(--mist); background:rgba(18,18,18,.55); } /* 사진 위 외곽선 버튼 바탕(화면 검토 #2) */
 .cover .btn.solid{ background:var(--mist); color:var(--ink); }
 @media (hover:hover){ .cover .btn:hover{ background:var(--mist); color:var(--ink); } .cover .btn.solid:hover{ background:#FFFFFF; border-color:#FFFFFF; } }
 
@@ -322,7 +322,7 @@ figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
         <a href="#about"><img src="mt-d3.webp" alt="" width="880" height="620" loading="lazy" decoding="async" /><span><span class="t" lang="en">About</span><span class="k">소개</span></span><span class="p" lang="en">p.01</span></a>
         <a href="#menu"><img src="mt-s4.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" /><span><span class="t" lang="en">Menu</span><span class="k">메뉴</span></span><span class="p" lang="en">p.02</span></a>
         <a href="#booth"><img src="mt-booth1.webp" alt="" width="720" height="1080" loading="lazy" decoding="async" /><span><span class="t" lang="en">The Booths</span><span class="k">태닝기</span></span><span class="p" lang="en">p.03</span></a>
-        <a href="#visit"><img src="mt-d2.webp" alt="" width="840" height="696" loading="lazy" decoding="async" /><span><span class="t" lang="en">Visit</span><span class="k">오시는길</span></span><span class="p" lang="en">p.04</span></a>
+        <a href="#visit"><img src="mt-d2.webp" alt="" width="840" height="696" loading="lazy" decoding="async" /><span><span class="t" lang="en">Visit</span><span class="k">오시는길</span></span><span class="p" lang="en">p.06</span></a>
       </div>
     </div>
   </section>

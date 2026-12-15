@@ -47,7 +47,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 @media print{ .js .reveal{ opacity:1; transform:none; transition:none; } }
 /* ===== /sample_base ===== */
 
-/* 마린탠 · 「Concrete Issue」 — 콘크리트 잡지(회색 콘크리트 결 · 굵은 컨덴스드 대문자 · 모노 라벨 · 검정 굵은 선) + 매장 벽의 짙은 초록 · 네온 핑크는 점 · 선에만 · 모서리 2px */
+/* 마린탠 · 「Concrete Issue」 v0.2 — 잡지 표지 + 사진 펼침면. 콘크리트 결 종이 · 굵은 컨덴스드 대문자 · 모노 라벨 · 검정 굵은 선 + 매장 벽의 짙은 초록 · 네온 핑크는 점 · 밑줄에만 · 모서리 2px */
 @font-face{ font-family:"MT Ko"; src:url("mt-pretendard.woff2") format("woff2"); font-weight:400 800; font-display:swap; }
 @font-face{ font-family:"MT Display"; src:url("mt-anton.woff2") format("woff2"); font-weight:400; font-display:swap; }
 @font-face{ font-family:"MT Mono"; src:url("mt-mono.woff2") format("woff2"); font-weight:500; font-display:swap; }
@@ -65,10 +65,11 @@ body{ background:var(--concrete) url("mt-concrete.webp") repeat; background-size
 .label .dot{ display:inline-block; width:7px; height:7px; margin-right:10px; background:var(--neon); vertical-align:1px; }
 h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1.6rem,3.6vw,2.8rem); line-height:1.3; letter-spacing:-.02em; color:var(--ink); }
 .big-en{ font-family:var(--display); font-weight:400; line-height:.86; letter-spacing:.005em; text-transform:uppercase; color:var(--ink); }
+.cap{ margin-top:8px; font-family:var(--mono); font-weight:500; font-size:.7rem; letter-spacing:.08em; color:var(--soft); }
 .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 24px; border:2px solid var(--ink); border-radius:var(--r); font-size:.95rem; font-weight:700; color:var(--ink); background:transparent; transition:background .2s, color .2s; }
 .btn.solid{ background:var(--ink); color:var(--mist); }
 @media (hover:hover){ .btn:hover{ background:var(--ink); color:var(--mist); } .btn.solid:hover{ background:var(--green); border-color:var(--green); } }
-.rule{ border-top:2px solid var(--ink); }
+figure img{ width:100%; object-fit:cover; border-radius:var(--r); }
 
 /* 헤더 — 불투명 콘크리트 */
 .site-head{ position:sticky; top:0; z-index:50; background:var(--concrete) url("mt-concrete.webp") repeat; background-size:512px 512px; border-bottom:2px solid var(--ink); }
@@ -81,77 +82,115 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
 .site-head .cta{ min-height:42px; padding:0 16px; font-size:.88rem; white-space:nowrap; }
 .snav{ display:none; }
 
-/* 히어로 — 잡지 표지 */
-.cover{ padding:clamp(18px,3vw,36px) 0 clamp(48px,6vw,88px); }
-.issue{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; padding-bottom:12px; border-bottom:2px solid var(--ink); }
+/* 표지 — 화면 가득 사진 위 마스트헤드 */
+.cover{ position:relative; min-height:calc(100svh - var(--head)); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; color:var(--mist); background:#1A1A1A; --focus:var(--mist); }
+.cover :focus-visible{ outline-color:var(--mist); }
+.cover > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.cover::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.1) 28%,rgba(0,0,0,.14) 46%,rgba(0,0,0,.76) 100%); }
+.cover .top, .cover .bottom{ position:relative; z-index:1; }
+.cover .top{ padding-top:clamp(16px,2.4vw,28px); }
+.issue{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; padding-bottom:12px; border-bottom:2px solid var(--mist); }
+.issue .label{ color:var(--mist); }
 .cover h1{ margin-top:clamp(10px,1.6vw,18px); }
-.cover h1 .big-en{ display:block; font-size:clamp(2.8rem,15.4vw,14.2rem); white-space:nowrap; overflow-wrap:normal; }
-.cover h1 .ko{ display:block; margin-top:10px; font-family:var(--ko); font-size:1rem; font-weight:700; letter-spacing:.3em; color:var(--ink); }
-.cover .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(24px,3vw,40px); margin-top:clamp(20px,3vw,36px); }
-.cover figure{ position:relative; }
-.cover figure img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.cover figcaption{ margin-top:8px; font-family:var(--mono); font-weight:500; font-size:.72rem; letter-spacing:.08em; color:var(--soft); }
-.lines{ display:flex; flex-direction:column; justify-content:flex-start; }
-.lines ul{ border-top:2px solid var(--ink); }
-.lines li{ padding:14px 0; border-bottom:1px solid var(--ink); }
-.lines li .en{ display:block; font-family:var(--display); font-weight:400; font-size:clamp(1.6rem,3.2vw,2.4rem); line-height:1.05; text-transform:uppercase; color:var(--ink); }
-.lines li .ko{ display:block; margin-top:4px; font-size:.95rem; color:var(--body); }
-.cover .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.cover h1 .big-en{ display:block; font-size:clamp(2.8rem,15.4vw,14.2rem); color:var(--mist); white-space:nowrap; overflow-wrap:normal; }
+.cover h1 .ko{ display:table; margin-top:10px; padding:3px 4px 3px 10px; background:rgba(18,18,18,.62); font-size:1rem; font-weight:700; letter-spacing:.3em; color:var(--mist); } /* 사진 밝은 가운데 위 작은 글자 → 라벨 바탕 */
+.cover .bottom{ padding-bottom:clamp(28px,4vw,56px); }
+.lines{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; border-top:2px solid var(--mist); }
+.lines li{ padding:12px 0; border-bottom:1px solid rgba(237,235,230,.55); }
+.lines li .en{ display:block; font-family:var(--display); font-weight:400; font-size:clamp(1.4rem,2.6vw,2.1rem); line-height:1.05; text-transform:uppercase; color:var(--mist); }
+.lines li .ko{ display:block; margin-top:4px; font-size:.95rem; color:var(--mist); }
+.cover .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+.cover .btn{ border-color:var(--mist); color:var(--mist); }
+.cover .btn.solid{ background:var(--mist); color:var(--ink); }
+@media (hover:hover){ .cover .btn:hover{ background:var(--mist); color:var(--ink); } .cover .btn.solid:hover{ background:#FFFFFF; border-color:#FFFFFF; } }
 
-/* 소개 — 매장 초록 */
+/* 목차 */
+.contents{ padding:clamp(56px,7vw,96px) 0; }
+.toc{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin-top:24px; border-top:2px solid var(--ink); }
+.toc a{ display:grid; grid-template-columns:5.6em minmax(0,1fr) auto; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--ink); color:var(--ink); }
+.toc img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:var(--r); }
+.toc .t{ display:block; font-family:var(--display); font-weight:400; font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1; text-transform:uppercase; }
+.toc .k{ display:block; margin-top:6px; font-size:.92rem; font-weight:600; color:var(--body); }
+.toc .p{ font-family:var(--mono); font-weight:500; font-size:.78rem; color:var(--soft); }
+@media (hover:hover){ .toc a:hover .t{ text-decoration:underline; text-decoration-color:var(--neon); text-decoration-thickness:3px; text-underline-offset:6px; } }
+
+/* 소개 — 초록 판 + 사진 */
 .about{ padding:clamp(80px,10vw,140px) 0; background:var(--green); color:var(--mist); --focus:var(--mist); }
 .about :focus-visible{ outline-color:var(--mist); }
+.about .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:end; }
 .about .label{ color:var(--mist); }
-.about .state{ margin-top:22px; max-width:22em; font-size:clamp(1.6rem,3.8vw,3rem); font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--mist); }
-.points{ display:grid; grid-template-columns:minmax(0,1fr); margin-top:clamp(40px,5vw,64px); border-top:2px solid var(--mist); }
-.points li{ display:grid; grid-template-columns:3em minmax(0,1fr); gap:10px; align-items:baseline; padding:18px 0; border-bottom:1px solid rgba(237,235,230,.45); font-size:1.08rem; font-weight:600; color:var(--mist); }
-.points li > span:first-child{ font-family:var(--mono); font-size:.8rem; font-weight:500; color:#C6D3C9; }
+.about .state{ margin-top:22px; font-size:clamp(1.6rem,3.6vw,2.8rem); font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--mist); }
+.about figure img{ aspect-ratio:4/5; }
+.about .cap{ color:#C6D3C9; }
+.points{ display:grid; grid-template-columns:minmax(0,1fr); margin-top:clamp(32px,4vw,52px); border-top:2px solid var(--mist); }
+.points li{ display:grid; grid-template-columns:3em minmax(0,1fr); gap:10px; align-items:baseline; padding:16px 0; border-bottom:1px solid rgba(237,235,230,.45); font-size:1.05rem; font-weight:600; color:var(--mist); }
+.points li > span:first-child{ font-family:var(--mono); font-weight:500; font-size:.8rem; color:#C6D3C9; }
 
-/* 메뉴 */
-.menu{ padding:clamp(80px,10vw,140px) 0; }
-.mgrid{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin-top:clamp(32px,4vw,52px); border-top:2px solid var(--ink); }
-.mcard{ padding:26px 0 30px; border-bottom:2px solid var(--ink); }
-.mcard .n{ font-family:var(--mono); font-weight:500; font-size:.78rem; color:var(--soft); }
-.mcard .en{ display:block; margin-top:10px; font-family:var(--display); font-weight:400; white-space:nowrap; font-size:clamp(2.4rem,5vw,3.6rem); line-height:.95; text-transform:uppercase; color:var(--ink); }
+/* 펼침면 A — 큰 사진 + 인용 */
+.spread{ padding:clamp(64px,8vw,120px) 0; }
+.spread .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:end; }
+.spread .main img{ aspect-ratio:4/5; }
+.spread .side{ display:grid; gap:clamp(20px,3vw,32px); }
+.quote{ padding-top:18px; border-top:2px solid var(--ink); }
+.quote p.q{ margin-top:14px; font-size:clamp(1.7rem,3.6vw,2.9rem); font-weight:800; line-height:1.25; letter-spacing:-.02em; color:var(--ink); }
+.spread .side img{ aspect-ratio:1/1; }
+
+/* 메뉴 — 사진 카드 */
+.menu{ padding:clamp(72px,9vw,130px) 0; background:var(--concrete2); }
+.mgrid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(36px,4vw,40px); margin-top:clamp(32px,4vw,52px); }
+.mcard{ border-top:2px solid var(--ink); padding-top:16px; }
+.mcard img{ aspect-ratio:4/5; }
+.mcard .n{ margin-top:14px; font-family:var(--mono); font-weight:500; font-size:.78rem; color:var(--soft); }
+.mcard .en{ display:block; margin-top:8px; font-family:var(--display); font-weight:400; font-size:clamp(2.2rem,5vw,3.4rem); line-height:.95; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
 .mcard h3{ margin-top:10px; font-size:1.2rem; font-weight:800; color:var(--ink); }
-.mcard .price{ margin-top:14px; font-family:var(--ko); font-weight:600; font-size:.9rem; color:var(--body); }
-.mcard .sub{ margin-top:10px; font-size:.95rem; color:var(--body); }
+.mcard .price{ margin-top:10px; font-size:.92rem; font-weight:600; color:var(--body); }
+.mcard .sub{ margin-top:8px; font-size:.95rem; color:var(--body); }
 .mcard .sub a{ font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--neon); text-decoration-thickness:2px; text-underline-offset:4px; }
-.menu .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.menu .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
 
-/* 부스 — 사진 잡지 펼침면 */
+/* 부스 — 검정 펼침면 */
 .booth{ padding:clamp(80px,10vw,140px) 0; background:var(--ink); color:var(--mist); --focus:var(--mist); }
 .booth :focus-visible{ outline-color:var(--mist); }
 .booth .label{ color:var(--mist); }
 .booth h2.h{ color:var(--mist); }
-.booth .big-en{ color:var(--mist); font-size:clamp(3.6rem,11vw,9rem); }
-.bgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.4vw,18px); margin-top:clamp(28px,4vw,48px); }
-.bgrid img{ width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:var(--r); }
-.bgrid figcaption{ margin-top:8px; font-family:var(--mono); font-weight:500; font-size:.7rem; letter-spacing:.08em; color:#BDBBB5; }
-.room{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(8px,1.4vw,18px); margin-top:clamp(8px,1.4vw,18px); }
-.room img{ width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r); }
+.booth .big-en{ color:var(--mist); font-size:clamp(3.4rem,11vw,9rem); }
+.booth .cap{ color:#BDBBB5; }
+.bgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); margin-top:clamp(28px,4vw,48px); }
+.bgrid img{ aspect-ratio:2/3; }
+.room{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(6px,1.4vw,18px); margin-top:clamp(6px,1.4vw,18px); }
+.room .wide img{ aspect-ratio:3/2; }
+.room .two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); }
+.room .two img{ aspect-ratio:4/5; }
 
-/* 24H */
-.hours24{ padding:clamp(72px,9vw,120px) 0; }
-.hours24 .row{ display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:end; }
-.hours24 .big-en{ font-size:clamp(7rem,30vw,22rem); color:var(--green); }
-.hours24 .txt p{ font-size:clamp(1.2rem,2.4vw,1.7rem); font-weight:800; color:var(--ink); }
-.hours24 .txt p.t{ margin-top:14px; }
-.hours24 .txt p.mono{ margin-top:8px; font-family:var(--ko); font-size:1rem; font-weight:600; color:var(--body); }
+/* 펼침면 B — 멤버스(초록) */
+.members{ padding:clamp(80px,10vw,140px) 0; background:var(--green); color:var(--mist); --focus:var(--mist); }
+.members .label{ color:var(--mist); }
+.members h2.h{ color:var(--mist); }
+.members .cap{ color:#C6D3C9; }
+.mem{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); margin-top:clamp(28px,4vw,48px); }
+.mem img{ aspect-ratio:4/5; }
 
-/* 자주 묻는 질문 — 카톡 포스터 문구 */
+/* 24H — 노을 사진 + 거대 숫자 */
+.h24{ padding:clamp(72px,9vw,120px) 0; }
+.h24 .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:end; }
+.h24 .big-en{ font-size:clamp(7rem,28vw,20rem); color:var(--green); }
+.h24 .t{ margin-top:14px; font-size:clamp(1.2rem,2.4vw,1.7rem); font-weight:800; color:var(--ink); }
+.h24 .t2{ margin-top:6px; font-size:1rem; font-weight:600; color:var(--body); }
+.h24 figure img{ aspect-ratio:4/5; }
+
+/* 상담 */
 .ask{ padding:clamp(72px,9vw,120px) 0; background:var(--concrete2); }
 .qlist{ margin-top:clamp(28px,4vw,44px); border-top:2px solid var(--ink); }
 .qlist li{ display:grid; grid-template-columns:2.4em minmax(0,1fr); gap:10px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--ink); font-size:clamp(1.05rem,2vw,1.3rem); font-weight:700; color:var(--ink); }
 .qlist li > span:first-child{ font-family:var(--display); font-weight:400; font-size:1.4em; line-height:1; color:var(--green); }
 .ask .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
 
-/* 오시는 길 */
+/* 오시는길 */
 .visit{ padding:clamp(80px,10vw,140px) 0; }
 .visit .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(32px,5vw,64px); margin-top:clamp(28px,4vw,48px); }
 .info{ border-top:2px solid var(--ink); }
 .info > div{ display:grid; grid-template-columns:5.2em minmax(0,1fr); gap:14px; padding:16px 0; border-bottom:1px solid var(--ink); }
-.info dt{ font-family:var(--ko); font-size:.86rem; font-weight:700; color:var(--soft); }
+.info dt{ font-size:.86rem; font-weight:700; color:var(--soft); }
 .info dd{ color:var(--ink); }
 .info dd p + p{ margin-top:2px; }
 .visit .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
@@ -174,24 +213,30 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
 
 @media (min-width:600px){
   .points{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,4vw,56px); }
-  .room{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .toc{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,3vw,40px); }
+  .room .wide img{ aspect-ratio:16/9; }
 }
 @media (min-width:900px){
   .quick{ display:none; }
-  .cover .grid{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
-  .lines{ order:-1; }
-  .cover figure img{ aspect-ratio:16/11; }
-  .mgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(24px,3vw,40px); border-top:0; }
+  .lines{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(20px,3vw,40px); }
+  .about .grid{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .about .points{ grid-template-columns:minmax(0,1fr); }
+  .spread .grid{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .mgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(24px,3vw,40px); }
   .mcard .en{ font-size:clamp(2rem,3.4vw,3.4rem); }
-  .mcard{ border-top:2px solid var(--ink); }
-  .hours24 .row{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .room{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .room .wide img{ height:100%; aspect-ratio:auto; }
+  .room .two{ grid-template-columns:minmax(0,1fr); }
+  .room .two img{ aspect-ratio:3/2; }
+  .mem{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:end; }
+  .h24 .grid{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
   .visit .grid{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:start; }
   .mapframe{ height:100%; min-height:440px; }
   .site-foot .row{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (min-width:900px) and (max-height:820px){
   .cover h1 .big-en{ font-size:clamp(2.8rem,11.5vw,10.5rem); }
-  .lines li{ padding:10px 0; }
+  .lines li{ padding:9px 0; }
 }
 @media (max-width:899.98px){
   :root{ --head:108px; }
@@ -202,15 +247,15 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
   .snav{ display:flex; gap:20px; padding:0 var(--gut); height:44px; align-items:center; overflow-x:auto; border-top:1px solid var(--ink); scrollbar-width:none; }
   .snav::-webkit-scrollbar{ display:none; }
   .snav a{ flex:none; font-size:.88rem; font-weight:600; color:var(--ink); white-space:nowrap; }
-  .cover figure img{ aspect-ratio:4/3; }
-  .lines .btns{ order:-1; margin:0 0 18px; }
-  .lines li{ padding:11px 0; }
-  .lines li .en{ font-size:1.5rem; }
+  .cover{ min-height:calc(100svh - var(--head) - 56px); }
+  .cover .bottom{ display:flex; flex-direction:column; }
+  .cover .btns{ order:-1; margin:0 0 16px; }
+  .lines li{ padding:9px 0; }
+  .lines li .en{ font-size:1.35rem; }
   .site-foot{ padding-bottom:calc(64px + 56px); }
 }
-@media (max-width:599.98px){
-  .bgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-  .bgrid figcaption{ font-size:.62rem; }
+@media (max-width:899.98px) and (max-height:700px){
+  .lines li:nth-child(3){ display:none; }
 }
 @media (min-width:480px) and (max-height:500px){
   .snav{ display:none; }
@@ -220,7 +265,7 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
   .snav{ gap:16px; }
   .issue .label:last-child{ display:none; }
 }
-@media print{ .quick, .site-head{ display:none; } body{ background:#FFFFFF; } }
+@media print{ .quick, .site-head{ display:none; } body{ background:#FFFFFF; } .cover > img, .cover::after{ display:none; } .cover{ color:var(--ink); background:none; } }
 </style>
 </head>
 <body>
@@ -248,43 +293,70 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
 
 <main id="main">
   <section class="cover" id="top" aria-labelledby="hero-h">
-    <div class="wrap">
+    <img src="mt-cover.webp" alt="핑크 네온 조명 아래 제품 진열장과 MARINE 간판 카운터가 있는 마린탠 매장" width="1080" height="1350" fetchpriority="high" />
+    <div class="wrap top">
       <div class="issue">
         <p class="label" lang="en"><span class="dot" aria-hidden="true"></span>Issue 24H</p>
         <p class="label" lang="en">Daegu · Duryu</p>
         <p class="label" lang="en">Open 2022</p>
       </div>
       <h1 id="hero-h"><span class="big-en" lang="en">MARINE TAN</span> <span class="ko">마린탠</span></h1>
-      <div class="grid">
-        <div class="lines reveal">
-          <ul>
-            <li><span class="en" lang="en">24H Premium Tanning</span><span class="ko">24시간 영업 · 연중무휴</span></li>
-            <li><span class="en" lang="en">Premium Melanin Care</span><span class="ko">멜라닌 케어는 <span class="nw">"마린멜라"</span></span></li>
-            <li><span class="en" lang="en">Brown · White</span><span class="ko">브라운태닝 · 화이트태닝</span></li>
-          </ul>
-          <div class="btns">
-            <a class="btn solid" href="https://pf.kakao.com/_bXcTb" target="_blank" rel="noopener">카카오톡문의</a>
-            <a class="btn" href="tel:050713912759">전화</a>
-          </div>
-        </div>
-        <figure>
-          <img src="mt-cover.webp" alt="핑크 네온 조명 아래 제품 진열장과 MARINE 간판 카운터가 있는 마린탠 매장" width="1080" height="1350" fetchpriority="high" />
-          <figcaption lang="en">Cover — Marine Tan, Duryu</figcaption>
-        </figure>
+    </div>
+    <div class="wrap bottom">
+      <ul class="lines">
+        <li><span class="en" lang="en">24H Premium Tanning</span><span class="ko">24시간 영업 · 연중무휴</span></li>
+        <li><span class="en" lang="en">Premium Melanin Care</span><span class="ko">멜라닌 케어는 <span class="nw">"마린멜라"</span></span></li>
+        <li><span class="en" lang="en">Brown · White</span><span class="ko">브라운태닝 · 화이트태닝</span></li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="https://pf.kakao.com/_bXcTb" target="_blank" rel="noopener">카카오톡문의</a>
+        <a class="btn" href="tel:050713912759">전화</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contents" aria-labelledby="toc-h">
+    <div class="wrap">
+      <h2 class="label reveal" id="toc-h" lang="en"><span class="dot" aria-hidden="true"></span>In This Issue</h2>
+      <div class="toc reveal">
+        <a href="#about"><img src="mt-d3.webp" alt="" width="880" height="620" loading="lazy" decoding="async" /><span><span class="t" lang="en">About</span><span class="k">소개</span></span><span class="p" lang="en">p.01</span></a>
+        <a href="#menu"><img src="mt-s4.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" /><span><span class="t" lang="en">Menu</span><span class="k">메뉴</span></span><span class="p" lang="en">p.02</span></a>
+        <a href="#booth"><img src="mt-booth1.webp" alt="" width="720" height="1080" loading="lazy" decoding="async" /><span><span class="t" lang="en">The Booths</span><span class="k">태닝기</span></span><span class="p" lang="en">p.03</span></a>
+        <a href="#visit"><img src="mt-d2.webp" alt="" width="840" height="696" loading="lazy" decoding="async" /><span><span class="t" lang="en">Visit</span><span class="k">오시는길</span></span><span class="p" lang="en">p.04</span></a>
       </div>
     </div>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <p class="label reveal" lang="en">01 — About</p>
-      <h2 class="state reveal" id="about-h">마린탠 태닝샵은 피부 컨디션을 고려한 관리를 중심으로 운영되는 <span class="nw">프리미엄 공간입니다</span></h2>
-      <ul class="points reveal">
-        <li><span lang="en">A.</span><span>1대1 맞춤 태닝 컨설팅</span></li>
-        <li><span lang="en">B.</span><span>피부 타입별 태닝 강도 조절</span></li>
-        <li><span lang="en">C.</span><span>멜라닌 케어 병행 관리</span></li>
-        <li><span lang="en">D.</span><span>청결하게 관리되는 공간</span></li>
-      </ul>
+      <div class="grid">
+        <div>
+          <p class="label reveal" lang="en">01 — About</p>
+          <h2 class="state reveal" id="about-h">마린탠 태닝샵은 피부 컨디션을 고려한 관리를 중심으로 운영되는 <span class="nw">프리미엄 공간입니다</span></h2>
+          <ul class="points reveal">
+            <li><span lang="en">A.</span><span>1대1 맞춤 태닝 컨설팅</span></li>
+            <li><span lang="en">B.</span><span>피부 타입별 태닝 강도 조절</span></li>
+            <li><span lang="en">C.</span><span>멜라닌 케어 병행 관리</span></li>
+            <li><span lang="en">D.</span><span>청결하게 관리되는 공간</span></li>
+          </ul>
+        </div>
+        <figure class="reveal"><img src="mt-s1.webp" alt="밝은 벽에 드리운 야자수 잎 그림자" width="900" height="1125" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 01 — Summer Shadow</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread" aria-label="화보">
+    <div class="wrap">
+      <div class="grid">
+        <figure class="main reveal"><img src="mt-c1.webp" alt="짙은 초록 벽 앞에서 허리에 손을 얹은 사람의 구릿빛 등" width="1440" height="1800" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 02 — Back, Green Room</figcaption></figure>
+        <div class="side">
+          <div class="quote reveal">
+            <p class="label" lang="en">Point</p>
+            <p class="q">피부 타입별<br />태닝 강도 조절</p>
+          </div>
+          <figure class="reveal"><img src="mt-s3.webp" alt="물방울이 맺힌 구릿빛 등" width="900" height="1125" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 03 — Glow</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -293,9 +365,9 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
       <p class="label reveal" lang="en"><span class="dot" aria-hidden="true"></span>02 — Menu</p>
       <h2 class="h reveal" id="menu-h">메뉴</h2>
       <div class="mgrid">
-        <article class="mcard reveal"><p class="n" lang="en">No. 01</p><span class="en" lang="en">Brown Tanning</span><h3>브라운태닝</h3><p class="price">가격 · 변동</p></article>
-        <article class="mcard reveal"><p class="n" lang="en">No. 02</p><span class="en" lang="en">White Tanning</span><h3>화이트태닝</h3><p class="price">가격 · 변동</p></article>
-        <article class="mcard reveal"><p class="n" lang="en">No. 03</p><span class="en" lang="en">Melanin Care</span><h3>멜라닌케어</h3><p class="price">가격 · 변동</p><p class="sub">멜라닌 케어는 <span class="nw">"마린멜라"</span> · <a class="nw" href="https://www.instagram.com/marine_tan_melanincare/" target="_blank" rel="noopener" lang="en">@marine_tan_melanincare</a></p></article>
+        <article class="mcard reveal"><img src="mt-c2.webp" alt="초록 벽 앞 구릿빛 등 근육" width="1440" height="1440" loading="lazy" decoding="async" /><p class="n" lang="en">No. 01</p><span class="en" lang="en">Brown Tanning</span><h3>브라운태닝</h3><p class="price">가격 · 변동</p></article>
+        <article class="mcard reveal"><img src="mt-s2.webp" alt="질감 있는 흰 벽에 드리운 야자수 잎 그림자" width="900" height="1125" loading="lazy" decoding="async" /><p class="n" lang="en">No. 02</p><span class="en" lang="en">White Tanning</span><h3>화이트태닝</h3><p class="price">가격 · 변동</p></article>
+        <article class="mcard reveal"><img src="mt-s4.webp" alt="구릿빛 피부결 클로즈업" width="1440" height="960" loading="lazy" decoding="async" /><p class="n" lang="en">No. 03</p><span class="en" lang="en">Melanin Care</span><h3>멜라닌케어</h3><p class="price">가격 · 변동</p><p class="sub">멜라닌 케어는 <span class="nw">"마린멜라"</span> · <a class="nw" href="https://www.instagram.com/marine_tan_melanincare/" target="_blank" rel="noopener" lang="en">@marine_tan_melanincare</a></p></article>
       </div>
       <div class="btns reveal">
         <a class="btn solid" href="https://pf.kakao.com/_bXcTb" target="_blank" rel="noopener">카카오톡 가격 상담</a>
@@ -308,26 +380,41 @@ h2.h{ margin-top:14px; font-family:var(--ko); font-weight:800; font-size:clamp(1
       <p class="label reveal" lang="en">03 — Booth</p>
       <h2 class="h reveal" id="booth-h"><span class="big-en" lang="en">The Booths</span></h2>
       <div class="bgrid">
-        <figure class="reveal"><img src="mt-booth1.webp" alt="핑크 조명이 켜진 열린 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption lang="en">Fig. 01</figcaption></figure>
-        <figure class="reveal"><img src="mt-booth2.webp" alt="블루 조명 아래 검은 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption lang="en">Fig. 02</figcaption></figure>
-        <figure class="reveal"><img src="mt-booth3.webp" alt="짙은 초록 벽 앞 흰 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption lang="en">Fig. 03</figcaption></figure>
+        <figure class="reveal"><img src="mt-booth1.webp" alt="핑크 조명이 켜진 열린 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 04</figcaption></figure>
+        <figure class="reveal"><img src="mt-booth2.webp" alt="블루 조명 아래 검은 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 05</figcaption></figure>
+        <figure class="reveal"><img src="mt-booth3.webp" alt="짙은 초록 벽 앞 흰 태닝 부스" width="720" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 06</figcaption></figure>
       </div>
       <div class="room">
-        <figure class="reveal"><img src="mt-back.webp" alt="보라 조명 부스 안에 선 사람의 뒷모습" width="1440" height="960" loading="lazy" decoding="async" /></figure>
-        <figure class="reveal"><img src="mt-shop.webp" alt="벽돌 카운터와 태닝 로션이 놓인 선반" width="1080" height="900" loading="lazy" decoding="async" /></figure>
+        <figure class="wide reveal"><img src="mt-back.webp" alt="보라 조명 부스 안에 선 사람의 뒷모습" width="1440" height="960" loading="lazy" decoding="async" /></figure>
+        <div class="two">
+          <figure class="reveal"><img src="mt-d2.webp" alt="조명이 켜진 선반에 놓인 태닝 로션 병들" width="840" height="696" loading="lazy" decoding="async" /></figure>
+          <figure class="reveal"><img src="mt-d3.webp" alt="벽돌 카운터의 MARINE TANNING STUDIO 간판" width="880" height="620" loading="lazy" decoding="async" /></figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="hours24" aria-labelledby="h24-h">
+  <section class="members" aria-labelledby="mem-h">
     <div class="wrap">
-      <div class="row reveal">
-        <p class="big-en" lang="en" aria-hidden="true">24H</p>
-        <div class="txt">
+      <p class="label reveal" lang="en">Members</p>
+      <h2 class="h reveal" id="mem-h">마린탠 회원님들</h2>
+      <div class="mem">
+        <figure class="reveal"><img src="mt-c4.webp" alt="핑크 조명 부스 앞에서 팔을 들어 올린 사람의 뒷모습" width="1080" height="1080" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 07</figcaption></figure>
+        <figure class="reveal"><img src="mt-c3.webp" alt="초록 벽 앞에 선 사람의 등과 어깨" width="1080" height="1350" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 08</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="h24" aria-labelledby="h24-h">
+    <div class="wrap">
+      <div class="grid reveal">
+        <div>
+          <p class="big-en" lang="en" aria-hidden="true">24H</p>
           <h2 class="label" id="h24-h" lang="en">04 — Hours</h2>
           <p class="t">24시간 영업 · 연중무휴</p>
-          <p class="mono">매일 <span class="nw">00:00 - 24:00</span></p>
+          <p class="t2">매일 <span class="nw">00:00 - 24:00</span></p>
         </div>
+        <figure><img src="mt-s5.webp" alt="노을 진 바다에 선 사람의 실루엣" width="1080" height="1350" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 09 — Sunset</figcaption></figure>
       </div>
     </div>
   </section>
